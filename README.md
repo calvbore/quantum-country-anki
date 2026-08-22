@@ -1,8 +1,9 @@
 # quantum-country-anki
 
-Anki decks for the [Quantum Country](https://quantum.country) essays that
-don't have an official deck (only *Quantum computing for the very curious*
-has one). Built by scraping each essay's server-rendered card data — the full
+Anki decks for the [Quantum Country](https://quantum.country) essays.
+[*Quantum computing for the very curious*](https://ankiweb.net/shared/info/1799825685)
+already has a community-made Anki deck, so this project covers the other
+three. Built by scraping each essay's server-rendered card data — the full
 Q/A content ships as JSON inside every essay page, so no login or headless
 browser is needed.
 

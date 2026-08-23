@@ -26,6 +26,8 @@ DECK_IDS = {"search": 1724819201002,
             "qm": 1724819201004}
 COMBINED_PATH = "quantum-country-combined.apkg"
 
+BASE_TAGS = ["quantum_computing", "quantum_country"]
+
 EXPECTED_BASE = {"search": 36, "teleportation": 23, "qm": 49}
 
 CC_NOTICE = (
@@ -51,22 +53,60 @@ MODEL = genanki.Model(
                 '{{#Explanation}}<div class="explanation">{{Explanation}}</div>{{/Explanation}}',
     }],
     css="""
+:root {
+  --fg: #222;
+  --bg: #fdfcf9;
+  --rule: #d8d4c8;
+  --code-inline-bg: #efece4;
+  --code-block-bg: #f3efe7;
+  --muted: #777;
+}
 .card {
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 21px;
   text-align: center;
-  color: #222;
-  background-color: #fdfcf9;
+  color: var(--fg);
+  background-color: var(--bg);
   max-width: 42em;
   margin: 0 auto;
   padding: 1em;
 }
-hr#answer { border: none; border-top: 2px solid #d8d4c8; margin: 1.2em 0; }
+.prompt-front { line-height: 1.45; }
+.context { font-size: 0.85em; color: var(--muted); line-height: 1.45;
+           margin-bottom: 0.5em; }
+hr#answer { border: none; border-top: 2px solid var(--rule); margin: 1.2em 0; }
+hr.context-rule { border: none; border-top: 1px solid var(--rule);
+                  margin: 0.9em 0; }
 img { max-width: 340px; height: auto; display: block; margin: 0.6em auto; }
 code { font-family: 'SF Mono', Menlo, Consolas, monospace;
-       font-size: 0.8em; background: #efece4; padding: 0.15em 0.35em;
-       border-radius: 4px; }
-.explanation { margin-top: 1em; font-size: 0.85em; color: #777; }
+       font-size: 0.9em; background: var(--code-inline-bg);
+       padding: 0.15em 0.35em; border-radius: 4px; }
+pre {
+  text-align: left;
+  background: var(--code-block-bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.7em 1em;
+  margin: 0.8em auto;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+pre code { background: none; padding: 0; border-radius: 0;
+           font-size: inherit; }
+.explanation { margin-top: 1em; font-size: 0.85em; color: var(--muted); }
+
+body.nightMode .card, .card.nightMode,
+body.night_mode .card, .card.night_mode {
+  --fg: #e6e3dc;
+  --bg: #161513;
+  --rule: #4a463e;
+  --code-inline-bg: #26231f;
+  --code-block-bg: #211f1b;
+  --muted: #a39f95;
+}
+.nightMode img, .night_mode img {
+  filter: invert(1) hue-rotate(180deg);
+}
 """,
 )
 
@@ -148,7 +188,7 @@ def build_notes(payload, media):
                             source_html,
                         ],
                         guid=genanki.guid_for(*guid_vals),
-                        tags=["quantum-country", slug],
+                        tags=BASE_TAGS + [slug],
                     ))
                 else:
                     front = transform_field(sub["question"], media)
@@ -161,7 +201,7 @@ def build_notes(payload, media):
                             source_html,
                         ],
                         guid=genanki.guid_for(*guid_vals),
-                        tags=["quantum-country", slug],
+                        tags=BASE_TAGS + [slug],
                     ))
                 for field in notes[-1].fields:
                     used_media.update(re.findall(r'<img src="([^"]+)"', field))
